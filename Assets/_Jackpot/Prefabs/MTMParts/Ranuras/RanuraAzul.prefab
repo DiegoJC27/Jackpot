@@ -100,7 +100,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RanuraAzul
   objName: "Ranura Az\xFAl"
   type: 1
-  description: "Si todas tus ranuras son rojas, +1 defensa por ranura az\xFAl"
+  description: "Si TODAS las ranuras seleccionadas son azules, +1 defensa por cada
+    una, y +2 da\xF1o"
   titleColor: {r: 0.06666667, g: 0.6313726, b: 0.9450981, a: 0}
   panelPivot: {fileID: 214540066461794993}
   fichaContenida: {fileID: 0}

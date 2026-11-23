@@ -1,16 +1,7 @@
 using UnityEngine;
-
-public class RewardButton : MonoBehaviour
+using TMPro;
+public abstract class RewardButton : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public abstract void GiveReward();
+    public abstract void OnButtonCreated();
 }

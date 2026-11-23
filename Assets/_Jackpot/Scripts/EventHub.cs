@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EventHub : MonoBehaviour
 {
@@ -16,4 +17,7 @@ public class EventHub : MonoBehaviour
         }
     }
 
+    public UnityEvent OnCombatStart;
+    public UnityEvent OnCombatEnd;
+    public UnityEvent OnPlayerDie;
 }

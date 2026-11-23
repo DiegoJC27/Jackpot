@@ -21,11 +21,7 @@ public abstract class InfoDisplayer : MonoBehaviour, IPointerEnterHandler, IPoin
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        mouseOver = false;
-        panelShown = false;
-        elapsed = 0f;
-        if (curPanel != null)
-            InfoPanelManager.Instance.HidePanel(curPanel);        
+        OnTurnDown();        
     }
     void Update()
     {
@@ -39,8 +35,11 @@ public abstract class InfoDisplayer : MonoBehaviour, IPointerEnterHandler, IPoin
     }
     public virtual void OnTurnDown()
     {
-        InfoPanelManager.Instance.HidePanel(curPanel);
+        mouseOver = false;
         panelShown = false;
+        elapsed = 0f;
+        if (curPanel != null)
+            InfoPanelManager.Instance.HidePanel(curPanel);
     }
 }
 public enum ObjectType

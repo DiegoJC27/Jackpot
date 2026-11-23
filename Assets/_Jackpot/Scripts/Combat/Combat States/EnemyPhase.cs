@@ -6,13 +6,11 @@ public class EnemyPhase : CombatState
     
     protected override void OnEnter()
     {
-        Debug.Log("Entrando a EnemyPhase");
         stateMachine.Enemy.StartNewTurn();
         stateMachine.Enemy.mtm.OnWheelsStopSpinning += OnWheelsStopSpinning;
     }
     protected override void OnUpdate()
     {
-        Debug.Log("El enemigo gira su maquina");
     }
     protected override void OnExit()
     {

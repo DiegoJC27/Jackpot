@@ -9,7 +9,12 @@ public class CombatManager : MonoBehaviour
     [SerializeField] CombatSelector combatSelector;
 
     [SerializeField] GameObject combatLosecreen;
-    [SerializeField] GameObject combatRewardsScreen;
+    [SerializeField] GameObject combatUIs;
+
+    private int level = 1;
+    public int Level => level;
+    [SerializeField] RunOverviewPanel runOverviewPanel;
+
     private void Start()
     {
         if (combatSelector == null) combatSelector = GetComponent<CombatSelector>();
@@ -20,11 +25,13 @@ public class CombatManager : MonoBehaviour
     }
     public void StartCombat()
     {
-        combatRewardsScreen.SetActive(false);
-        
-        if (enemy != null) 
-            enemy.DestroyMySelf();
-        
+        //combatRewardsScreen.SetActive(false);
+        runOverviewPanel.UpdateLevelText(level);
+        level++;
+
+        combatUIs.SetActive(true);
+       
+        EventHub.Instance.OnCombatStart?.Invoke();
         enemy = combatSelector.InstantiateRandomEnemy();
         csm.SetEnemy(enemy);
         csm.EnterEnemyPhase();
@@ -34,8 +41,9 @@ public class CombatManager : MonoBehaviour
         enemy.RecibeDamage(player.CurDamage);
         if (enemy.CurHP <= 0)
         {
+            OnEndCombat();
             csm.FinishCombat();
-            combatRewardsScreen.SetActive(true);
+            //combatRewardsScreen.SetActive(true);
         }
     }
     public void ResolveEnemyDamage()
@@ -43,11 +51,18 @@ public class CombatManager : MonoBehaviour
         player.RecibeDamage(enemy.CurDamage);
         if (player.CurHP <= 0)
         {
+            OnEndCombat();
             csm.FinishCombat();
             combatLosecreen.SetActive(true);
         }
     }
 
+    void OnEndCombat()
+    {
+        if (enemy != null)
+            enemy.DestroyMySelf();
+        combatUIs.SetActive(false);
+    }
     public void ResetCombatStats()
     {
         player.ResetCombatStats();

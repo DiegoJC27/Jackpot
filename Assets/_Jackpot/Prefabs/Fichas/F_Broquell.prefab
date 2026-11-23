@@ -129,10 +129,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb5720c5f355e094a94e0a3e227f57c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::F_Escudo
-  panelPivot: {fileID: 5877524311749722935}
   objName: Broquel
   type: 0
   description: +1 defensa
+  titleColor: {r: 0, g: 0, b: 0, a: 1}
+  panelPivot: {fileID: 5877524311749722935}
   Srenderer: {fileID: 0}
   sprite: {fileID: -718180021, guid: 548a4c018bde4d54f9a3a1a2c6b16b1b, type: 3}
   myCharacter: {fileID: 0}
