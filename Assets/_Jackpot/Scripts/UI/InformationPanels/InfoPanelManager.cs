@@ -1,7 +1,8 @@
-using UnityEngine;
-using System.Collections.Generic;
-using UnityEngine.UI;
 using DG.Tweening;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using static UnityEngine.AdaptivePerformance.Provider.AdaptivePerformanceSubsystemDescriptor;
 public class InfoPanelManager : MonoBehaviour
 {
     public static InfoPanelManager Instance { get; private set; }
@@ -66,8 +67,12 @@ public class InfoPanelManager : MonoBehaviour
             HidePanel(panel);
         }
     }
-    public InformationPanel ShowPanel(Transform ntrans, InfoDisplayer info)
+    public InformationPanel ShowPanelOnWorldPos(Transform ntrans, InfoDisplayer info)
     {
+        offset = Screen.width / OFFSET_FRACTION;
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(ntrans.position);
+        Vector2 canvasPos = (screenPos / Screen.width) * CANVAS_WIDTH;
+        
         if (moveTween != null && moveTween.active ) {
             moveTween.Kill();
         }
@@ -75,10 +80,6 @@ public class InfoPanelManager : MonoBehaviour
         InformationPanel curPanel = GetPanel();
         curPanel.TurnOn();
         curPanel.ObtainObjInfo(info);
-
-        offset = Screen.width / OFFSET_FRACTION;
-        Vector2 screenPos = Camera.main.WorldToScreenPoint(ntrans.position);
-        Vector2 canvasPos = (screenPos / Screen.width) * CANVAS_WIDTH;
 
         if (canvasPos.x + offset + panelWidth > CANVAS_WIDTH)
         {
@@ -94,6 +95,37 @@ public class InfoPanelManager : MonoBehaviour
         moveTween = transform.GetComponent<RectTransform>().DOMoveX(screenPos.x, MOVE_DURATION);
         GetComponent<GridLayoutGroup>().startCorner = GridLayoutGroup.Corner.UpperLeft;
         GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.MiddleLeft;        
+        return curPanel;
+    }
+    public InformationPanel ShowPanelOnUIPos(Transform ntrans, InfoDisplayer info)
+    {
+        offset = Screen.width / OFFSET_FRACTION;
+        Vector2 screenPos = ntrans.position;
+        Vector2 canvasPos = (screenPos / Screen.width) * CANVAS_WIDTH;
+
+        if (moveTween != null && moveTween.active)
+        {
+            moveTween.Kill();
+        }
+
+        InformationPanel curPanel = GetPanel();
+        curPanel.TurnOn();
+        curPanel.ObtainObjInfo(info);
+
+        if (canvasPos.x + offset + panelWidth > CANVAS_WIDTH)
+        {
+            transform.GetComponent<RectTransform>().position = screenPos;
+            screenPos.x -= offset;
+            moveTween = transform.GetComponent<RectTransform>().DOMoveX(screenPos.x, MOVE_DURATION);
+            GetComponent<GridLayoutGroup>().startCorner = GridLayoutGroup.Corner.UpperRight;
+            GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.MiddleRight;
+            return curPanel;
+        }
+        transform.GetComponent<RectTransform>().position = screenPos;
+        screenPos.x += offset;
+        moveTween = transform.GetComponent<RectTransform>().DOMoveX(screenPos.x, MOVE_DURATION);
+        GetComponent<GridLayoutGroup>().startCorner = GridLayoutGroup.Corner.UpperLeft;
+        GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.MiddleLeft;
         return curPanel;
     }
 }

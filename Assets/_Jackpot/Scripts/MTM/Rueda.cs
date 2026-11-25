@@ -1,9 +1,12 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Rueda : MonoBehaviour
 {
-    public Ranura[] ranuras;
+    public List<Ranura> ranuras;
     public Ranura ranuraSelected { get; private set; }
     public int ranuraIndex;
     public bool bloqueado = false;
@@ -27,13 +30,13 @@ public class Rueda : MonoBehaviour
     public IEnumerator SpinFor(float timeToSpin)
     {
         float elapsedTime = 0;
-        ranuraIndex = Random.Range(0,ranuras.Length);
+        ranuraIndex = Random.Range(0,ranuras.Count);
         while (timeToSpin > elapsedTime)
         {
             ranuras[ranuraIndex].OnTurnDown();
             ranuras[ranuraIndex].gameObject.SetActive(false);
             ranuraIndex++;
-            if (ranuraIndex % ranuras.Length == 0 && ranuraIndex != 0)
+            if (ranuraIndex % ranuras.Count == 0 && ranuraIndex != 0)
                 ranuraIndex = 0;
             ranuras[ranuraIndex].gameObject.SetActive(true);
             yield return new WaitForSeconds(0.15f);
@@ -44,6 +47,21 @@ public class Rueda : MonoBehaviour
         MTM.OnStopSpinning();
     }
 
+    public void SwapSlots(Ranura add, Ranura remove)
+    {
+        if (!ranuras.Contains<Ranura>(remove))
+        {
+            Debug.LogError("Se intenta quitar una ranura que no existe en la rueda");
+            return;
+        }
+        if(add == null)
+        {
+            Debug.LogError("SeIntnta añadir una ranura que es nula");
+            return;
+        }
+        ranuras.Remove(remove);
+        ranuras.Add(add);
+    }
     public  void ToggleBlocked()
     {
         if(Locked) return;

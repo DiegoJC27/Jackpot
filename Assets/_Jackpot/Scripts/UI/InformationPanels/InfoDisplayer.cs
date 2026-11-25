@@ -9,12 +9,12 @@ public abstract class InfoDisplayer : MonoBehaviour, IPointerEnterHandler, IPoin
     public Color titleColor = Color.black;
 
     const float TIME_TO_SHOW = 1f;
-    float elapsed = 0f;
-    bool panelShown = false;
-    bool mouseOver = false;
+    protected float elapsed = 0f;
+    protected bool panelShown = false;
+    protected bool mouseOver = false;
     
-    [SerializeField] Transform panelPivot;
-    InformationPanel curPanel;
+    [SerializeField] protected Transform panelPivot;
+    protected InformationPanel curPanel;
     public void OnPointerEnter(PointerEventData eventData)
     {
         mouseOver = true;
@@ -28,10 +28,15 @@ public abstract class InfoDisplayer : MonoBehaviour, IPointerEnterHandler, IPoin
         if (mouseOver && !panelShown) {
             elapsed += Time.deltaTime;
             if (elapsed >= TIME_TO_SHOW) { 
-                curPanel = InfoPanelManager.Instance.ShowPanel(panelPivot, this);
-                panelShown = true;
+                ShowInfoPanel();
             }            
         }
+    }
+
+    protected virtual void ShowInfoPanel()
+    {
+        curPanel = InfoPanelManager.Instance.ShowPanelOnWorldPos(panelPivot, this);
+        panelShown = true;
     }
     public virtual void OnTurnDown()
     {
