@@ -10,6 +10,7 @@ public class PlayerController : CharacterController
 
     [SerializeField] protected MaquinaTragamonedas maquinaTragamonedas;
 
+    [SerializeField] private bool cheatsActive = true;
 
     protected override void Start()
     {
@@ -20,6 +21,14 @@ public class PlayerController : CharacterController
 
         pTokensUI.UpdateCurTokens(curTokens);
         pTokensUI.UpdateMaxTokens(maxTokens);
+    }
+    private void Update()
+    {
+        if (cheatsActive)
+        {
+            if (Keyboard.current.tKey.wasPressedThisFrame)
+                UpdateDamage(20);
+        }
     }
     public int GetCurTokens() { return curTokens; }
     public int GetMaxTokens() { return maxTokens; }   

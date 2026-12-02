@@ -1,22 +1,23 @@
+using UnityEngine;
 using UnityEngine.UI;
 
 public class UISlot : InfoDisplayer
 {
-    public Ranura mySlot;
-    Image ranuraSprite;
-    Image fichaSprite;
+    public Ranura miRanura;
+    [SerializeField] Image ranuraSprite;
+    [SerializeField] Image fichaSprite;
 
     public void SetMySlot(Ranura slot)
     {
-        mySlot = slot;
-        //ranuraSprite = mySlot.
-        //fichaSprite = mySlot.MiFicha.sprite;
+        miRanura = slot;
+        ranuraSprite.sprite = miRanura.sprite;
+        fichaSprite.sprite = miRanura.MiFicha.sprite;
     }
 
     protected override void ShowInfoPanel()
     {
-        curPanel = InfoPanelManager.Instance.ShowPanelOnUIPos(panelPivot, mySlot);
-        curPanel = InfoPanelManager.Instance.ShowPanelOnUIPos(panelPivot, mySlot.MiFicha);
+        curPanel = InfoPanelManager.Instance.ShowPanelOnUIPos(panelPivot, miRanura);
+        curPanel = InfoPanelManager.Instance.ShowPanelOnUIPos(panelPivot, miRanura.MiFicha);
         panelShown = true;
     }
     public override void OnTurnDown()

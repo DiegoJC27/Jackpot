@@ -5,7 +5,8 @@ public class SlotRewardButton : RewardButton
     //[SerializeField] private int minGold, maxGold;
     public override void GiveReward()
     {
-       Debug.Log("Aparece la slot reward screen");
+        EventHub.Instance.OnOpenSlotRewardScreen.Invoke();
+        Destroy(gameObject);
     }
     public override void OnButtonCreated() { }
 }

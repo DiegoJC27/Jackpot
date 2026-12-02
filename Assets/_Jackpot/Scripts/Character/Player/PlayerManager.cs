@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerManager : CharacterManager
 {
@@ -18,6 +19,8 @@ public class PlayerManager : CharacterManager
         runOverviewPanel.UpdateMaxLifeText(MaxHP);
         runOverviewPanel.UpdateGoldText(Gold);
     }
+
+   
     public override void SetCurHP(int hp)
     {
         base.SetCurHP(hp);

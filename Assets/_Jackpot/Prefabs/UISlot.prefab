@@ -56,7 +56,9 @@ MonoBehaviour:
   description: 
   titleColor: {r: 0, g: 0, b: 0, a: 1}
   panelPivot: {fileID: 8897813952903643996}
-  mySlot: {fileID: 0}
+  miRanura: {fileID: 0}
+  ranuraSprite: {fileID: 5965634882074408594}
+  fichaSprite: {fileID: 4376000894214905292}
 --- !u!1 &6289096929343952444
 GameObject:
   m_ObjectHideFlags: 0
@@ -115,7 +117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6981132, g: 0.061908115, b: 0.061908115, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

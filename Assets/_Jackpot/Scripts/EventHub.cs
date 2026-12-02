@@ -20,4 +20,5 @@ public class EventHub : MonoBehaviour
     public UnityEvent OnCombatStart;
     public UnityEvent OnCombatEnd;
     public UnityEvent OnPlayerDie;
+    public UnityEvent OnOpenSlotRewardScreen;
 }

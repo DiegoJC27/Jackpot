@@ -12,6 +12,7 @@ public abstract class Ranura : InfoDisplayer
     [SerializeField ]protected ColoresRanura colorRanura;
     public ColoresRanura ColorRanura => colorRanura;
     public Rueda miRueda;
+    public Sprite sprite;
 
     protected CharacterController myCharacter;
 
@@ -44,6 +45,18 @@ public abstract class Ranura : InfoDisplayer
                 Debug.LogError("La ficha contenida en la ranura es nula");
         }
     }
+
+    public void SetFichaContenida(Ficha ficha)
+    {
+        if(ficha == null)
+        {
+            Debug.LogError("Se intnta añadir una ficha nula");
+            return;
+        }
+
+        fichaContenida = ficha;
+        fichaContenida.SetMyRanura(this);
+    }
     public virtual void CheckBonusCondition()
     {
         if (miRueda.MTM.AllSlotsSameColor()) { 
@@ -63,5 +76,13 @@ public abstract class Ranura : InfoDisplayer
             fichaContenida.OnTurnDown();
         }
     }
-    
+
+    public void OnRemove()
+    {
+        MiFicha.OnRemove();
+        fichaContenida = null;
+        miRueda = null;
+        Destroy(gameObject);
+    }
+
 }

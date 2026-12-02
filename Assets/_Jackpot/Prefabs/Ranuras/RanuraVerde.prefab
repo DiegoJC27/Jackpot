@@ -9,16 +9,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2500449139489411967, guid: cc66b3a5311988d439886037c3656e34, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2005637301, guid: d57b64ae732e5df4eaf5ba4b6a187b89, type: 3}
+    - target: {fileID: 2500449139489411967, guid: cc66b3a5311988d439886037c3656e34, type: 3}
       propertyPath: m_Color.b
-      value: 0.6885478
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2500449139489411967, guid: cc66b3a5311988d439886037c3656e34, type: 3}
       propertyPath: m_Color.g
-      value: 0.83396226
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2500449139489411967, guid: cc66b3a5311988d439886037c3656e34, type: 3}
       propertyPath: m_Color.r
-      value: 0.30683506
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2500449139489411967, guid: cc66b3a5311988d439886037c3656e34, type: 3}
+      propertyPath: m_MaskInteraction
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6965947762569587343, guid: cc66b3a5311988d439886037c3656e34, type: 3}
       propertyPath: m_Name
@@ -97,6 +105,7 @@ MonoBehaviour:
   fichaContenida: {fileID: 0}
   colorRanura: 0
   miRueda: {fileID: 0}
+  sprite: {fileID: -2005637301, guid: d57b64ae732e5df4eaf5ba4b6a187b89, type: 3}
   bonusSound: {fileID: 8300000, guid: ed3dffcf8ebdff842a0d360af417bf23, type: 3}
 --- !u!4 &8472375272947440348 stripped
 Transform:

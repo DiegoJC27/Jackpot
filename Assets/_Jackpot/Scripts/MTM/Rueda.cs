@@ -59,8 +59,16 @@ public class Rueda : MonoBehaviour
             Debug.LogError("SeIntnta añadir una ranura que es nula");
             return;
         }
+        if(remove == null)
+        {
+            Debug.LogError("SeIntnta quitar una ranura que es nula");
+            return;
+        }
         ranuras.Remove(remove);
+        remove.OnRemove();
         ranuras.Add(add);
+        add.InitializeRanura(this);
+        add.transform.SetParent(transform, false);
     }
     public  void ToggleBlocked()
     {

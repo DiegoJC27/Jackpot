@@ -7,11 +7,11 @@ public class RewardScreenManager : MonoBehaviour
     private void Start()
     {
         rewardScreen.SetActive(false);
-        EventHub.Instance.OnCombatEnd.AddListener(Appear);
+        EventHub.Instance.OnCombatEnd.AddListener(OnAppear);
         EventHub.Instance.OnCombatStart.AddListener(Disappear);
     }
 
-    public void Appear() 
+    public void OnAppear() 
     {
         rewardScreen.SetActive(true);
         if (!rewardsManager.isActiveAndEnabled)
@@ -20,9 +20,12 @@ public class RewardScreenManager : MonoBehaviour
             return;
         }
         rewardsManager.ShowRewards();
-        //EventHub.Instance.OnRewardScreenOpen?.Invoke();
     }
 
+    public void ViewRewardScreen(bool active)
+    {
+        rewardScreen.SetActive(active);
+    }
     public void Disappear()
     {
         rewardScreen.SetActive(false);

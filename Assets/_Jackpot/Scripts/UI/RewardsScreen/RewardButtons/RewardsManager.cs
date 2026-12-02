@@ -7,10 +7,9 @@ public class RewardsManager : MonoBehaviour
     //[SerializeField] RewardButtonFactory drinkButtonFactory;
     [SerializeField] RewardButtonFactory slotButtonFactory;
 
-    float drinkChance = 0.4f;
+    //float drinkChance = 0.4f;
     public void ShowRewards()
     {
-        Debug.Log("ShowRewards");
         GameObject goldButton = goldButtonFactory.CreateRewardButton();
         goldButton.transform.SetParent(transform, false);
         goldButton.GetComponent<RewardButton>().OnButtonCreated();
@@ -23,7 +22,9 @@ public class RewardsManager : MonoBehaviour
         //    drinkChance += 0.1f;
         //}
 
-        slotButtonFactory.CreateRewardButton(); 
+        GameObject slotButton = slotButtonFactory.CreateRewardButton(); 
+        slotButton.transform.SetParent(transform, false);
+        slotButton.GetComponent<RewardButton>().OnButtonCreated();
 
         //Condición de creación de amuleto
         //amuletButtonFactory.CreateRewardButton();
