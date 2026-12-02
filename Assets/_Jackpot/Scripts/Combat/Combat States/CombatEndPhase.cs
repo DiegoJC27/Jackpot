@@ -7,6 +7,7 @@ public class CombatEndPhase : CombatState
     protected override void OnEnter()
     {
         stateMachine.Player.ResetCombatStats();
+        EventHub.Instance.OnCombatEnd?.Invoke();
     }
     protected override void OnUpdate()
     {

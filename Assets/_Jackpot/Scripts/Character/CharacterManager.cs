@@ -16,11 +16,11 @@ public class CharacterManager : MonoBehaviour
         if(mtm == null)
             Debug.LogError("No se ha asignado la referencia a MaquinaTragamonedas en el CharacterManager.");
     }
-    public void SetCurHP(int hp)
+    public virtual void SetCurHP(int hp)
     {
         curHP = hp;
     }
-    public void SetMaxHP(int hp)
+    public virtual void SetMaxHP(int hp)
     {
         maxHP = hp;
     }

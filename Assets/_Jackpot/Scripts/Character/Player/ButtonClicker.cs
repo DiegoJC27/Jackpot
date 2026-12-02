@@ -8,7 +8,8 @@ public class ButtonClicker : MonoBehaviour
     float rad = 0.2f;
     void Update()
     {
-        if (InputSystem.actions.FindAction("Click").triggered)
+        //if (InputSystem.actions.FindAction("Click").triggered)
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             hitPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
             Collider2D[] cols = Physics2D.OverlapCircleAll(hitPos, rad);

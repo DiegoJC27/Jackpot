@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bloqueador
   miRueda: {fileID: 0}
   mtm: {fileID: 0}
+  csm: {fileID: 0}
 --- !u!212 &1210539919431608426
 SpriteRenderer:
   serializedVersion: 2
@@ -98,7 +99,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7422505076548419890, guid: 2c91ea4b47d4e2b4fabd202b4f924e1f, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -151,5 +152,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.35, y: 0.65}
+  m_Size: {x: 1.3, y: 0.5}
   m_EdgeRadius: 0

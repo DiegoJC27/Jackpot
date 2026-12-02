@@ -34,4 +34,10 @@ public abstract class Ficha : InfoDisplayer
 
     public abstract void HacerMiAccion();
 
+    public void OnRemove()
+    {
+        myRanura = null;
+        Destroy(gameObject);
+    }
+
 }
