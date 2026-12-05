@@ -16,6 +16,12 @@ public abstract class CharacterController : MonoBehaviour
     [Space]
     //[SerializeField] protected CombatManager combatManager;
     [SerializeField] protected CharacterCombatUI combatUI;
+    
+    [Header("Sounds")]
+    [SerializeField] AudioClip gainDamageSound;
+    [SerializeField] AudioClip gainBlockSound;
+    [SerializeField] AudioClip blockedSound;
+    [SerializeField] AudioClip hitSound;
     protected virtual void Start()
     {
         combatUI.UpdateHP(CurHP, maxHP);
@@ -27,17 +33,30 @@ public abstract class CharacterController : MonoBehaviour
         {
             charManager.SetCurHP(CurHP + curBlock);
             curBlock = 0;
+            AudioManager.Instance.PlaySound(hitSound);
         }
-        combatUI.UpdateBlockText(curBlock);
+        else
+        {
+            AudioManager.Instance.PlaySound(blockedSound);
+        }
+            combatUI.UpdateBlockText(curBlock);
         combatUI.UpdateHP(CurHP, maxHP);
     }
     public virtual void UpdateDamage(int dmgPlus)
     {
+        if(dmgPlus > 0)
+        {
+            AudioManager.Instance.PlaySound(gainDamageSound);
+        }
         curDamage += dmgPlus;
         combatUI.UpdateDamageText(curDamage);
     }
     public virtual void UpdateBlock(int blkPlus)
     {
+        if (blkPlus > 0)
+        {
+            AudioManager.Instance.PlaySound(gainBlockSound);
+        }
         curBlock += blkPlus;
         combatUI.UpdateBlockText(curBlock);
     }

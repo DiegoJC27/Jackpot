@@ -10,9 +10,9 @@ public class RewardsManager : MonoBehaviour
     //float drinkChance = 0.4f;
     public void ShowRewards()
     {
-        GameObject goldButton = goldButtonFactory.CreateRewardButton();
-        goldButton.transform.SetParent(transform, false);
-        goldButton.GetComponent<RewardButton>().OnButtonCreated();
+        //GameObject goldButton = goldButtonFactory.CreateRewardButton();
+        //goldButton.transform.SetParent(transform, false);
+        //goldButton.GetComponent<RewardButton>().OnButtonCreated();
 
         //condición de creación de bebida
         //if(Random.value < drinkChance) {

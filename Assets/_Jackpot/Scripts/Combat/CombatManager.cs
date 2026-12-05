@@ -15,6 +15,10 @@ public class CombatManager : MonoBehaviour
     public int Level => level;
     [SerializeField] RunOverviewPanel runOverviewPanel;
 
+    [Header("Sounds")]
+    [SerializeField] AudioClip winSound;
+    [SerializeField] AudioClip loseSound;
+    
     private void Start()
     {
         if (combatSelector == null) combatSelector = GetComponent<CombatSelector>();
@@ -38,22 +42,31 @@ public class CombatManager : MonoBehaviour
     }
     public void ResolvePlayerDamage()
     {
-        enemy.RecibeDamage(player.CurDamage);
-        if (enemy.CurHP <= 0)
+        if(player.CurDamage > 0) 
         {
-            OnEndCombat();
-            csm.FinishCombat();
-            //combatRewardsScreen.SetActive(true);
+            enemy.RecibeDamage(player.CurDamage);
+            
+            if (enemy.CurHP <= 0)
+            {
+                OnEndCombat();
+                csm.FinishCombat();
+                AudioManager.Instance.PlaySound(winSound);
+            }
         }
     }
     public void ResolveEnemyDamage()
     {
-        player.RecibeDamage(enemy.CurDamage);
-        if (player.CurHP <= 0)
+        if (enemy.CurDamage > 0)
         {
-            OnEndCombat();
-            csm.FinishCombat();
-            combatLosecreen.SetActive(true);
+            player.RecibeDamage(enemy.CurDamage);
+            
+            if (player.CurHP <= 0)
+            {
+                OnEndCombat();
+                csm.FinishCombat();
+                AudioManager.Instance.PlaySound(loseSound);
+                combatLosecreen.SetActive(true);
+            }
         }
     }
 

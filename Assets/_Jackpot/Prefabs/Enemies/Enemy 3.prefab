@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4418791591734070165, guid: 8327ab6ed67ad6b44a47bbbe940567ad, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418791591734070165, guid: 8327ab6ed67ad6b44a47bbbe940567ad, type: 3}
+      propertyPath: m_Color.g
+      value: 0.9244362
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418791591734070165, guid: 8327ab6ed67ad6b44a47bbbe940567ad, type: 3}
+      propertyPath: m_Color.r
+      value: 0.2396226
+      objectReference: {fileID: 0}
     - target: {fileID: 4783523705352911445, guid: 8327ab6ed67ad6b44a47bbbe940567ad, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.5

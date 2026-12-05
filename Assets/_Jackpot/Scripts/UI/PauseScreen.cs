@@ -7,7 +7,9 @@ public class PauseScreen : MonoBehaviour
     bool paused = false;
     void Start()
     {
+        paused = false;
         pauseScreen.SetActive(false);
+        Time.timeScale = 1f;
     }
     void Update()
     {

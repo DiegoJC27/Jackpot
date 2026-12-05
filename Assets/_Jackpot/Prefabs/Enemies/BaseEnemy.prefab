@@ -50,6 +50,10 @@ MonoBehaviour:
   curBlock: 0
   curDamage: 0
   combatUI: {fileID: 0}
+  gainDamageSound: {fileID: 8300000, guid: 76fd3ec6d9d48314e8980308177078de, type: 3}
+  gainBlockSound: {fileID: 8300000, guid: b593464095b0cfd4a9aa3439efee582f, type: 3}
+  blockedSound: {fileID: 8300000, guid: 8f691e7ce82975e469c65c82a90aca75, type: 3}
+  hitSound: {fileID: 8300000, guid: 300cdb1372972a74a96f2e660ab58759, type: 3}
 --- !u!114 &3834525486692899480
 MonoBehaviour:
   m_ObjectHideFlags: 0

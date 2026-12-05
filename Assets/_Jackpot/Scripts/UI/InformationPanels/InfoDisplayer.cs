@@ -6,9 +6,8 @@ public abstract class InfoDisplayer : MonoBehaviour, IPointerEnterHandler, IPoin
     public string objName;
     public ObjectType type;
     public string description;
-    public Color titleColor = Color.black;
 
-    const float TIME_TO_SHOW = 1f;
+    const float TIME_TO_SHOW = 0.8f;
     protected float elapsed = 0f;
     protected bool panelShown = false;
     protected bool mouseOver = false;
